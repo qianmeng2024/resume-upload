@@ -1,0 +1,1100 @@
+
+/* ==========================================
+   Resume Upload Page
+   Reference Figma Frame: 1920 × 1080
+   ========================================== */
+
+
+/* ==========================================
+   1. Main page layout
+   ========================================== */
+
+.resume-page {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f5f9f8;
+
+  overflow: hidden;
+}
+
+.page-container {
+  position: relative;
+
+  width: min(100%, calc(100svh * 16 / 9));
+
+  aspect-ratio: 1920 / 1080;
+
+  container-type: inline-size;
+
+  background: #f5f9f8;
+
+  overflow: hidden;
+}
+
+
+/* ==========================================
+   2. Left introduction section
+
+   Estimated Figma properties:
+   Left: 102px
+   Top: 128px
+   Width: 680px
+   ========================================== */
+
+.intro-section {
+  position: absolute;
+
+  left: 5.3125%;
+  top: 11.8519%;
+
+  width: 35.4167%;
+
+  z-index: 2;
+}
+
+.intro-content {
+  width: 100%;
+}
+
+.intro-content h1 {
+  margin: 0 0 1.15cqw;
+
+  color: #111111;
+
+  font-size: 2.0833cqw;
+  font-weight: 400;
+  line-height: 1.4;
+
+  letter-spacing: -0.015cqw;
+}
+
+.intro-content h1 span {
+  display: block;
+}
+
+.intro-content p {
+  width: 100%;
+
+  margin: 0;
+
+  color: #a0a0a0;
+
+  font-size: 1.0417cqw;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+
+/* ==========================================
+   3. Original Figma illustration
+
+   Actual Figma properties:
+   Width: 763px
+   Height: 569px
+   Top: 511px
+   Left: 0px
+   Scale: Crop
+   ========================================== */
+
+.intro-illustration {
+  position: absolute;
+
+  left: 0;
+  top: 47.3148%;
+
+  width: 39.7396%;
+  height: 52.6852%;
+
+  max-width: none;
+  max-height: none;
+
+  display: block;
+
+  object-fit: cover;
+  object-position: center;
+
+  user-select: none;
+  pointer-events: none;
+
+  z-index: 1;
+}
+
+
+/* ==========================================
+   4. Right upload card
+
+   Estimated Figma properties:
+   Width: 944px
+   Height: 922px
+   Left: 875px
+   Top: 102px
+   ========================================== */
+
+.upload-card {
+  position: absolute;
+
+  left: 45.5729%;
+  top: 9.4444%;
+
+  width: 49.1667%;
+  height: 85.3704%;
+
+  min-width: 0;
+
+  padding:
+    1.25cqw
+    6.71875cqw
+    4.4cqw;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #ffffff;
+
+  border: none;
+  border-radius: 1.6667cqw;
+
+  box-shadow:
+    0 0.15625cqw 1.15cqw
+    rgba(35, 61, 82, 0.12);
+
+  z-index: 3;
+}
+
+
+/* ==========================================
+   5. Upload card title
+   ========================================== */
+
+.card-title {
+  margin: 0 0 2.3cqw;
+
+  color: #100e2e;
+
+  font-size: 1.9792cqw;
+  font-weight: 600;
+  line-height: 1.35;
+
+  letter-spacing: 0.19cqw;
+}
+
+
+/* ==========================================
+   6. Upload area
+
+   Estimated Figma properties:
+   Width: 685px
+   Height: 420px
+   ========================================== */
+
+.upload-container {
+  position: relative;
+
+  width: 100%;
+
+  flex-shrink: 0;
+}
+
+.upload-area {
+  position: relative;
+
+  width: 100%;
+  height: 21.875cqw;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  background-color: #eff8fc;
+
+  border: none;
+  border-radius: 0.625cqw;
+
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+/* Custom dashed border */
+
+.upload-area::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  pointer-events: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect x='0' y='0' width='100%25' height='100%25' rx='12' ry='12' fill='none' stroke='%237394ff' stroke-width='2' stroke-dasharray='9 9'/%3E%3C/svg%3E");
+
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.upload-area:hover {
+  background-color: #e7f2ff;
+}
+
+.upload-area.is-dragging {
+  background-color: #dceaff;
+
+  box-shadow:
+    0 0 0 4px
+    rgba(32, 85, 255, 0.08);
+}
+
+
+/* ==========================================
+   7. Upload trigger
+   ========================================== */
+
+.upload-trigger {
+  position: relative;
+
+  width: 100%;
+  min-height: 0;
+
+  flex: 1;
+
+  padding: 1.5cqw;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: inherit;
+
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.upload-icon {
+  width: 3.125cqw;
+  height: 3.125cqw;
+
+  flex-shrink: 0;
+
+  margin-bottom: 0.8cqw;
+
+  color: #1948e9;
+
+  transition: transform 0.2s ease;
+}
+
+.upload-trigger:hover .upload-icon {
+  transform: translateY(-3px);
+}
+
+.upload-description {
+  display: block;
+
+  width: 100%;
+  max-width: 25.5cqw;
+
+  color: #a0a0a0;
+
+  font-size: 0.8333cqw;
+  font-weight: 400;
+  line-height: 1.95;
+
+  text-align: center;
+}
+
+
+/* ==========================================
+   8. Selected file preview
+   ========================================== */
+
+.file-preview {
+  display: flex;
+  align-items: center;
+
+  gap: 0.625cqw;
+
+  min-width: 0;
+
+  margin: 0 0.85cqw 0.85cqw;
+  padding: 0.625cqw;
+
+  background: #ffffff;
+
+  border: 1px solid #dce7ff;
+  border-radius: 0.4167cqw;
+
+  box-shadow:
+    0 2px 6px
+    rgba(36, 85, 255, 0.04);
+}
+
+.file-icon {
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.5cqw;
+  height: 2.5cqw;
+
+  color: #2055ff;
+  background: #edf3ff;
+
+  border-radius: 0.4167cqw;
+}
+
+.file-icon svg {
+  width: 1.3cqw;
+  height: 1.3cqw;
+}
+
+.file-information {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 0.25cqw;
+}
+
+.file-name {
+  color: #334155;
+
+  font-size: 0.8333cqw;
+  font-weight: 500;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-size {
+  color: #94a3b8;
+
+  font-size: 0.7292cqw;
+}
+
+.remove-file {
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  width: 1.875cqw;
+  height: 1.875cqw;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 0.25cqw;
+
+  background: transparent;
+  color: #94a3b8;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.remove-file svg {
+  width: 1.15cqw;
+  height: 1.15cqw;
+}
+
+.remove-file:hover {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+.error-message {
+  position: absolute;
+
+  top: 100%;
+  left: 0;
+  right: 0;
+
+  margin: 0.5cqw 0 0;
+
+  color: #dc2626;
+
+  font-size: 0.8333cqw;
+  line-height: 1.5;
+}
+
+
+/* ==========================================
+   9. Navigation buttons
+
+   Estimated Figma properties:
+   Width: 272px
+   Height: 67px
+   ========================================== */
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 1.5625cqw;
+
+  margin-top: 5.1cqw;
+
+  padding: 0 2.9167cqw;
+
+  flex-shrink: 0;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 1;
+
+  min-width: 0;
+
+  height: 3.4896cqw;
+
+  padding: 0 12px;
+
+  border: none;
+  border-radius: 0.4167cqw;
+
+  color: #ffffff;
+
+  font-size: 1.25cqw;
+  font-weight: 400;
+
+  letter-spacing: 0.12cqw;
+
+  text-align: center;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+.button-secondary {
+  background-color: #79aaff;
+}
+
+.button-secondary:hover:not(:disabled) {
+  background-color: #6298f5;
+
+  box-shadow:
+    0 3px 10px
+    rgba(121, 169, 255, 0.25);
+}
+
+.button-primary {
+  background-color: #1e54ff;
+}
+
+.button-primary:hover:not(:disabled) {
+  background-color: #1746e3;
+
+  box-shadow:
+    0 3px 10px
+    rgba(32, 85, 255, 0.22);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.button:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+}
+
+
+/* ==========================================
+   10. Step indicator
+   ========================================== */
+
+.step-indicator {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 17.8125cqw;
+
+  margin: 5.25cqw auto 0;
+
+  padding: 0 1.5cqw;
+
+  flex-shrink: 0;
+}
+
+.step-track,
+.step-progress {
+  position: absolute;
+
+  top: 50%;
+  left: 0;
+
+  height: 0.15625cqw;
+
+  transform: translateY(-50%);
+
+  border-radius: 10px;
+}
+
+.step-track {
+  width: 100%;
+
+  background: #dce1e9;
+}
+
+.step-progress {
+  background: #789bff;
+
+  transition: width 0.25s ease;
+}
+
+.step-circle {
+  position: relative;
+
+  z-index: 1;
+
+  width: 1.6667cqw;
+  height: 1.6667cqw;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 0.1042cqw solid #d1d5db;
+  border-radius: 50%;
+
+  background: #ffffff;
+  color: #94a3b8;
+
+  font-size: 0.8333cqw;
+  line-height: 1;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.step-circle.completed {
+  color: #2055ff;
+
+  background: #9cb8ff;
+
+  border-color: #2055ff;
+}
+
+.step-circle.current {
+  color: #ffffff;
+
+  background: #83a5ff;
+
+  border-color: #2055ff;
+}
+
+.step-circle.completed,
+.step-circle.current {
+  box-shadow:
+    0 0 1.6cqw
+    rgba(32, 85, 255, 0.15);
+}
+
+.step-circle svg {
+  width: 0.9cqw;
+  height: 0.9cqw;
+}
+
+
+/* ==========================================
+   11. Previous step placeholder
+   ========================================== */
+
+.previous-step {
+  width: 100%;
+  height: 21.875cqw;
+
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 1.5cqw;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 0.625cqw;
+
+  text-align: center;
+}
+
+.previous-step h3 {
+  margin: 0 0 1cqw;
+
+  color: #334155;
+
+  font-size: 1.5625cqw;
+  font-weight: 500;
+}
+
+.previous-step p {
+  margin: 0.25cqw 0;
+
+  color: #94a3b8;
+
+  font-size: 0.9375cqw;
+  line-height: 1.6;
+}
+
+
+/* ==========================================
+   12. Completion panel
+   ========================================== */
+
+.success-panel {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.success-icon {
+  width: 5cqw;
+  height: 5cqw;
+
+  margin-bottom: 1.5cqw;
+
+  color: #2055ff;
+}
+
+.success-panel h2 {
+  margin: 0 0 1cqw;
+
+  color: #15132e;
+
+  font-size: 2.0833cqw;
+  font-weight: 600;
+}
+
+.success-panel p {
+  margin: 0 0 0.75cqw;
+
+  color: #64748b;
+
+  font-size: 1.0417cqw;
+  line-height: 1.7;
+}
+
+.success-file-name {
+  max-width: 100%;
+
+  margin: 0.25cqw 0 1cqw;
+  padding: 0.625cqw 1cqw;
+
+  color: #2055ff;
+  background: #edf3ff;
+
+  border: 1px solid #dce7ff;
+  border-radius: 0.4167cqw;
+
+  font-size: 0.9375cqw;
+
+  overflow-wrap: anywhere;
+}
+
+.reset-button {
+  flex: none;
+
+  min-width: 12cqw;
+
+  margin-top: 1.5cqw;
+}
+
+
+/* ==========================================
+   13. Accessibility
+   ========================================== */
+
+button:focus-visible {
+  outline: 3px solid #93b4ff;
+  outline-offset: 4px;
+}
+
+
+/* ==========================================
+   14. Mobile responsive layout
+   ========================================== */
+
+@media (max-width: 768px) {
+
+  .resume-page {
+    align-items: flex-start;
+
+    overflow: visible;
+  }
+
+  .page-container {
+    width: 100%;
+
+    min-height: 100vh;
+
+    aspect-ratio: auto;
+
+    padding: 30px 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+
+    overflow: visible;
+  }
+
+
+  /* Introduction */
+
+  .intro-section {
+    position: relative;
+
+    top: auto;
+    left: auto;
+
+    width: 100%;
+  }
+
+  .intro-content h1 {
+    margin-bottom: 12px;
+
+    font-size: 27px;
+    line-height: 1.4;
+
+    letter-spacing: 0;
+  }
+
+  .intro-content p {
+    width: 100%;
+
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+
+  /* Illustration */
+
+  .intro-illustration {
+    position: static;
+
+    top: auto;
+    left: auto;
+
+    width: 300px;
+    height: auto;
+
+    max-width: 85%;
+    max-height: none;
+
+    margin: 0 auto;
+
+    object-fit: contain;
+  }
+
+
+  /* Upload card */
+
+  .upload-card {
+    position: relative;
+
+    top: auto;
+    left: auto;
+
+    width: 100%;
+    height: auto;
+
+    padding: 24px;
+
+    border-radius: 18px;
+
+    box-shadow:
+      0 3px 18px
+      rgba(35, 61, 82, 0.12);
+  }
+
+  .card-title {
+    margin-bottom: 24px;
+
+    font-size: 23px;
+    letter-spacing: 2px;
+  }
+
+
+  /* Upload area */
+
+  .upload-area {
+    height: 230px;
+
+    border-radius: 8px;
+  }
+
+  .upload-trigger {
+    padding: 18px;
+  }
+
+  .upload-icon {
+    width: 40px;
+    height: 40px;
+
+    margin-bottom: 12px;
+  }
+
+  .upload-description {
+    max-width: 280px;
+
+    font-size: 11px;
+  }
+
+
+  /* Selected file */
+
+  .file-preview {
+    gap: 10px;
+
+    margin: 0 12px 12px;
+    padding: 10px;
+
+    border-radius: 8px;
+  }
+
+  .file-icon {
+    width: 36px;
+    height: 36px;
+
+    border-radius: 6px;
+  }
+
+  .file-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .file-information {
+    gap: 4px;
+  }
+
+  .file-name {
+    font-size: 13px;
+  }
+
+  .file-size {
+    font-size: 11px;
+  }
+
+  .remove-file {
+    width: 28px;
+    height: 28px;
+
+    border-radius: 4px;
+  }
+
+  .remove-file svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .error-message {
+    margin-top: 8px;
+
+    font-size: 12px;
+  }
+
+
+  /* Navigation buttons */
+
+  .action-buttons {
+    gap: 12px;
+
+    margin-top: 42px;
+
+    padding: 0;
+  }
+
+  .button {
+    height: 44px;
+
+    border-radius: 5px;
+
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+
+
+  /* Step indicator */
+
+  .step-indicator {
+    width: 180px;
+
+    margin: 38px auto 12px;
+
+    padding: 0 10px;
+  }
+
+  .step-track,
+  .step-progress {
+    height: 2px;
+  }
+
+  .step-circle {
+    width: 20px;
+    height: 20px;
+
+    border-width: 1.5px;
+
+    font-size: 11px;
+  }
+
+  .step-circle svg {
+    width: 12px;
+    height: 12px;
+  }
+
+
+  /* Previous step */
+
+  .previous-step {
+    height: 230px;
+
+    padding: 20px;
+
+    border-radius: 8px;
+  }
+
+  .previous-step h3 {
+    margin-bottom: 16px;
+
+    font-size: 22px;
+  }
+
+  .previous-step p {
+    margin: 4px 0;
+
+    font-size: 13px;
+  }
+
+
+  /* Completion panel */
+
+  .success-panel {
+    min-height: 350px;
+  }
+
+  .success-icon {
+    width: 72px;
+    height: 72px;
+
+    margin-bottom: 24px;
+  }
+
+  .success-panel h2 {
+    margin-bottom: 16px;
+
+    font-size: 28px;
+  }
+
+  .success-panel p {
+    margin-bottom: 12px;
+
+    font-size: 14px;
+  }
+
+  .success-file-name {
+    margin: 4px 0 16px;
+    padding: 10px 16px;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+  }
+
+  .reset-button {
+    min-width: 150px;
+
+    margin-top: 20px;
+  }
+}
+
+
+/* ==========================================
+   15. Small mobile screens
+   ========================================== */
+
+@media (max-width: 375px) {
+
+  .page-container {
+    padding: 20px 12px;
+  }
+
+  .upload-card {
+    padding: 20px 16px;
+  }
+
+  .intro-content h1 {
+    font-size: 24px;
+  }
+
+  .action-buttons {
+    gap: 8px;
+  }
+
+  .file-preview {
+    margin: 0 8px 8px;
+    padding: 8px;
+
+    gap: 8px;
+  }
+}
+
+
+/* ==========================================
+   16. Reduced motion preference
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
