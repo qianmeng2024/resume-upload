@@ -25,7 +25,12 @@ export default function StepIndicator({
   return (
     <div
       className="step-indicator"
-      aria-label={`Step ${safeCurrent} of ${safeTotal}`}
+      role="progressbar"
+      aria-label="Resume upload progress"
+      aria-valuemin={1}
+      aria-valuemax={safeTotal}
+      aria-valuenow={safeCurrent}
+      aria-valuetext={`Step ${safeCurrent} of ${safeTotal}`}
     >
       <div
         className="step-track"
@@ -44,28 +49,23 @@ export default function StepIndicator({
         { length: safeTotal },
         (_, index) => {
           const step = index + 1;
-          const completed = step <= safeCurrent;
+          const status = step < safeCurrent
+            ? "completed"
+            : step === safeCurrent ? "current" : "pending";
 
           return (
             <div
               key={step}
-              className={`step-circle ${
-                completed ? "completed" : ""
-              }`}
-              aria-label={`Step ${step}`}
-              aria-current={
-                step === safeCurrent
-                  ? "step"
-                  : undefined
-              }
+              className={`step-circle ${status}`}
+              aria-hidden="true"
             >
-              {completed && (
+              {status === "completed" ? (
                 <Check
                   size={12}
                   strokeWidth={2.5}
                   aria-hidden="true"
                 />
-              )}
+              ) : step}
             </div>
           );
         }

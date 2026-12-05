@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 
 import UploadArea from "./components/UploadArea";
@@ -11,49 +11,43 @@ const TOTAL_STEPS = 3;
 
 export default function App() {
   const [file, setFile] = useState<File | null>(null);
+  const [currentStep, setCurrentStep] = useState(TOTAL_STEPS);
+  const [isFinished, setIsFinished] = useState(false);
+  const titleRef = useRef<HTMLHeadingElement>(null);
 
-  const [currentStep, setCurrentStep] =
-    useState(TOTAL_STEPS);
+  const isUploadStep = currentStep === TOTAL_STEPS;
+  const screen = isFinished ? "completed" : currentStep;
+  const previousScreen = useRef(screen);
 
-  const [isFinished, setIsFinished] =
-    useState(false);
-
-  // Return to the previous step.
-  const handleLastStep = () => {
-    setIsFinished(false);
-
-    setCurrentStep((previousStep) =>
-      Math.max(1, previousStep - 1)
-    );
-  };
-
-  // Continue to the next step or finish.
-  const handleFinish = () => {
-    if (currentStep < TOTAL_STEPS) {
-      setCurrentStep((previousStep) =>
-        Math.min(TOTAL_STEPS, previousStep + 1)
-      );
-
-      return;
+  useEffect(() => {
+    if (previousScreen.current !== screen) {
+      previousScreen.current = screen;
+      titleRef.current?.focus();
     }
+  }, [screen]);
 
-    // Resume selection is optional.
-    // This demo does not upload files to a server.
-    setIsFinished(true);
-  };
+  function handleLastStep() {
+    setCurrentStep((step) => Math.max(1, step - 1));
+  }
 
-  // Reset the application.
-  const handleReset = () => {
+  function handleContinue() {
+    if (isUploadStep) {
+      setIsFinished(true);
+    } else {
+      setCurrentStep((step) => Math.min(TOTAL_STEPS, step + 1));
+    }
+  }
+
+  function handleReset() {
     setFile(null);
     setCurrentStep(TOTAL_STEPS);
     setIsFinished(false);
-  };
+  }
 
   return (
     <main className="resume-page">
       <div className="page-container">
 
-        {/* Left introduction section */}
         <section
           className="intro-section"
           aria-labelledby="intro-title"
@@ -66,14 +60,12 @@ export default function App() {
             </h1>
 
             <p>
-              Upload your resume, the platform will help
-              you parse and optimize, you can also skip
-              this step
+              Choose a resume or finish without one. Your selected file stays
+              on this device.
             </p>
           </div>
         </section>
 
-        {/* Original Figma illustration */}
         <img
           className="intro-illustration"
           src={`${import.meta.env.BASE_URL}illustration.png`}
@@ -89,34 +81,28 @@ export default function App() {
           {!isFinished ? (
             <>
               <h2
+                ref={titleRef}
                 id="upload-title"
                 className="card-title"
+                tabIndex={-1}
               >
-                {currentStep === TOTAL_STEPS
-                  ? "Upload file"
-                  : `Step ${currentStep}`}
+                {isUploadStep ? "Upload file" : `Step ${currentStep}`}
               </h2>
 
-              {/* Resume upload area */}
-              {currentStep === TOTAL_STEPS ? (
+              {isUploadStep ? (
                 <UploadArea
                   file={file}
                   onFileChange={setFile}
                 />
               ) : (
                 <div className="previous-step">
-                  <h3>Step {currentStep}</h3>
-
-                  <p>Previous step preview.</p>
-
                   <p>
-                    This demo focuses on the resume
-                    upload page.
+                    This is a step preview. Select Next step to continue to
+                    resume selection.
                   </p>
                 </div>
               )}
 
-              {/* Navigation buttons */}
               <div className="action-buttons">
                 <button
                   type="button"
@@ -130,25 +116,19 @@ export default function App() {
                 <button
                   type="button"
                   className="button button-primary"
-                  onClick={handleFinish}
+                  onClick={handleContinue}
                 >
-                  {currentStep === TOTAL_STEPS
-                    ? "Finish"
-                    : "Next step"}
+                  {isUploadStep ? "Finish" : "Next step"}
                 </button>
               </div>
 
-              {/* Step progress indicator */}
               <StepIndicator
                 currentStep={currentStep}
                 totalSteps={TOTAL_STEPS}
               />
             </>
           ) : (
-            <div
-              className="success-panel"
-              role="status"
-            >
+            <div className="success-panel">
               <CheckCircle2
                 className="success-icon"
                 size={72}
@@ -156,26 +136,25 @@ export default function App() {
                 aria-hidden="true"
               />
 
-              <h2 id="upload-title">
+              <h2
+                ref={titleRef}
+                id="upload-title"
+                aria-describedby="completion-description"
+                tabIndex={-1}
+              >
                 Completed!
               </h2>
 
-              {file ? (
-                <>
-                  <p>
-                    Your resume has been selected
-                    successfully.
-                  </p>
+              <p id="completion-description">
+                {file
+                  ? "Your resume was selected on this device."
+                  : "You finished without selecting a resume."}
+              </p>
 
-                  <div className="success-file-name">
-                    {file.name}
-                  </div>
-                </>
-              ) : (
-                <p>
-                  You have skipped the resume
-                  upload step.
-                </p>
+              {file && (
+                <div className="success-file-name" title={file.name}>
+                  {file.name}
+                </div>
               )}
 
               <button

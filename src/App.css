@@ -83,9 +83,9 @@
 
   margin: 0;
 
-  color: #a0a0a0;
+  color: #526075;
 
-  font-size: 1.0417cqw;
+  font-size: clamp(0.9375rem, 1.0417cqw, 1.25rem);
   font-weight: 400;
   line-height: 1.8;
 }
@@ -282,14 +282,14 @@
 }
 
 .upload-icon {
-  width: 3.125cqw;
-  height: 3.125cqw;
+  width: max(32px, 8.4672%);
+  height: auto;
 
   flex-shrink: 0;
 
-  margin-bottom: 0.8cqw;
+  margin-bottom: 12px;
 
-  color: #1948e9;
+  color: #1849d6;
 
   transition: transform 0.2s ease;
 }
@@ -304,13 +304,37 @@
   width: 100%;
   max-width: 25.5cqw;
 
-  color: #a0a0a0;
+  color: #526075;
 
-  font-size: 0.8333cqw;
+  font-size: clamp(0.875rem, 0.8333cqw, 1rem);
   font-weight: 400;
   line-height: 1.95;
 
   text-align: center;
+  overflow-wrap: anywhere;
+}
+
+
+@media (width > 1180px) and (height > 660px) {
+  .upload-area:not(.has-file) .upload-icon,
+  .upload-area:not(.has-file) .upload-description {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .upload-area:not(.has-file) .upload-icon {
+    top: 38.0952%;
+    margin-bottom: 0;
+  }
+
+  .upload-area:not(.has-file) .upload-trigger:hover .upload-icon {
+    transform: translate(-50%, -3px);
+  }
+
+  .upload-area:not(.has-file) .upload-description {
+    top: 51.5%;
+  }
 }
 
 
@@ -373,7 +397,7 @@
 .file-name {
   color: #334155;
 
-  font-size: 0.8333cqw;
+  font-size: clamp(0.875rem, 0.8333cqw, 1rem);
   font-weight: 500;
 
   overflow: hidden;
@@ -382,9 +406,9 @@
 }
 
 .file-size {
-  color: #94a3b8;
+  color: #586780;
 
-  font-size: 0.7292cqw;
+  font-size: clamp(0.75rem, 0.7292cqw, 0.875rem);
 }
 
 .remove-file {
@@ -393,8 +417,8 @@
   display: grid;
   place-items: center;
 
-  width: 1.875cqw;
-  height: 1.875cqw;
+  width: max(2rem, 1.875cqw);
+  height: max(2rem, 1.875cqw);
 
   padding: 0;
 
@@ -402,7 +426,7 @@
   border-radius: 0.25cqw;
 
   background: transparent;
-  color: #94a3b8;
+  color: #586780;
 
   cursor: pointer;
 
@@ -421,7 +445,7 @@
   background: #fee2e2;
 }
 
-.error-message {
+.error-message:not(.visually-hidden) {
   position: absolute;
 
   top: 100%;
@@ -432,8 +456,9 @@
 
   color: #dc2626;
 
-  font-size: 0.8333cqw;
+  font-size: clamp(0.875rem, 0.8333cqw, 1rem);
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 
@@ -491,10 +516,12 @@
     background-color 0.2s ease,
     transform 0.15s ease,
     box-shadow 0.2s ease;
+  min-height: 44px;
 }
 
 .button-secondary {
   background-color: #79aaff;
+  color: #112a60;
 }
 
 .button-secondary:hover:not(:disabled) {
@@ -546,6 +573,8 @@
   padding: 0 1.5cqw;
 
   flex-shrink: 0;
+  max-width: 100%;
+  list-style: none;
 }
 
 .step-track,
@@ -590,9 +619,10 @@
   border-radius: 50%;
 
   background: #ffffff;
-  color: #94a3b8;
+  color: #475569;
 
-  font-size: 0.8333cqw;
+  font-size: max(12px, 0.8333cqw);
+  font-weight: 600;
   line-height: 1;
 
   transition:
@@ -609,7 +639,7 @@
 }
 
 .step-circle.current {
-  color: #ffffff;
+  color: #163479;
 
   background: #83a5ff;
 
@@ -667,9 +697,9 @@
 .previous-step p {
   margin: 0.25cqw 0;
 
-  color: #94a3b8;
+  color: #586780;
 
-  font-size: 0.9375cqw;
+  font-size: clamp(0.875rem, 0.9375cqw, 1.125rem);
   line-height: 1.6;
 }
 
@@ -748,158 +778,119 @@
    ========================================== */
 
 button:focus-visible {
-  outline: 3px solid #93b4ff;
+  outline: 3px solid #1746b6;
   outline-offset: 4px;
 }
 
 
-/* ==========================================
-   14. Mobile responsive layout
-   ========================================== */
+.upload-trigger:focus-visible {
+  outline-offset: -5px;
+}
 
-@media (max-width: 768px) {
-
+/* Compact layout for narrow or short screens */
+@media (max-width: 1180px), (max-height: 660px) {
   .resume-page {
-    align-items: flex-start;
-
     overflow: visible;
   }
 
   .page-container {
-    width: 100%;
-
-    min-height: 100vh;
-
+    width: min(100%, 70rem);
+    min-height: 100svh;
     aspect-ratio: auto;
-
-    padding: 30px 20px;
-
-    display: flex;
-    flex-direction: column;
-
-    gap: 24px;
-
+    padding: clamp(1.25rem, 4vw, 3rem);
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    align-items: start;
+    gap: 1.25rem clamp(1rem, 4vw, 3rem);
     overflow: visible;
   }
 
-
-  /* Introduction */
-
   .intro-section {
-    position: relative;
-
-    top: auto;
-    left: auto;
-
+    position: static;
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
     width: 100%;
   }
 
   .intro-content h1 {
-    margin-bottom: 12px;
-
-    font-size: 27px;
-    line-height: 1.4;
-
+    margin-bottom: 10px;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    line-height: 1.3;
     letter-spacing: 0;
   }
 
   .intro-content p {
-    width: 100%;
-
-    font-size: 13px;
-    line-height: 1.8;
+    max-width: 46ch;
+    font-size: 0.9375rem;
+    line-height: 1.65;
   }
-
-
-  /* Illustration */
 
   .intro-illustration {
     position: static;
-
-    top: auto;
-    left: auto;
-
-    width: 300px;
+    grid-column: 1;
+    grid-row: 2;
+    width: min(100%, 24rem);
     height: auto;
-
-    max-width: 85%;
-    max-height: none;
-
     margin: 0 auto;
-
     object-fit: contain;
   }
 
-
-  /* Upload card */
-
   .upload-card {
-    position: relative;
-
-    top: auto;
-    left: auto;
-
+    position: static;
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
     width: 100%;
     height: auto;
-
-    padding: 24px;
-
+    padding: clamp(1rem, 3vw, 2rem);
     border-radius: 18px;
-
-    box-shadow:
-      0 3px 18px
-      rgba(35, 61, 82, 0.12);
+    box-shadow: 0 3px 18px rgba(35, 61, 82, 0.12);
   }
 
   .card-title {
-    margin-bottom: 24px;
-
-    font-size: 23px;
-    letter-spacing: 2px;
+    margin-bottom: 20px;
+    font-size: clamp(1.375rem, 2.5vw, 1.75rem);
+    letter-spacing: 0.065em;
   }
 
-
-  /* Upload area */
-
   .upload-area {
-    height: 230px;
-
+    height: auto;
+    min-height: 12.5rem;
     border-radius: 8px;
   }
 
   .upload-trigger {
-    padding: 18px;
+    min-height: 12.5rem;
+    padding: 1rem;
+  }
+
+  .upload-area.has-file .upload-trigger {
+    min-height: 7rem;
   }
 
   .upload-icon {
-    width: 40px;
-    height: 40px;
-
-    margin-bottom: 12px;
+    width: 2.75rem;
   }
 
   .upload-description {
-    max-width: 280px;
-
-    font-size: 11px;
+    max-width: 20rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
   }
-
-
-  /* Selected file */
 
   .file-preview {
     gap: 10px;
-
     margin: 0 12px 12px;
-    padding: 10px;
-
+    padding: 8px;
     border-radius: 8px;
   }
 
   .file-icon {
     width: 36px;
     height: 36px;
-
     border-radius: 6px;
   }
 
@@ -912,18 +903,9 @@ button:focus-visible {
     gap: 4px;
   }
 
-  .file-name {
-    font-size: 13px;
-  }
-
-  .file-size {
-    font-size: 11px;
-  }
-
   .remove-file {
-    width: 28px;
-    height: 28px;
-
+    width: 44px;
+    height: 44px;
     border-radius: 4px;
   }
 
@@ -932,40 +914,30 @@ button:focus-visible {
     height: 18px;
   }
 
-  .error-message {
+  .error-message:not(.visually-hidden) {
+    position: static;
     margin-top: 8px;
-
-    font-size: 12px;
   }
-
-
-  /* Navigation buttons */
 
   .action-buttons {
     gap: 12px;
-
-    margin-top: 42px;
-
+    margin-top: 22px;
     padding: 0;
   }
 
   .button {
-    height: 44px;
-
+    height: auto;
+    padding: 0.625rem 0.5rem;
     border-radius: 5px;
-
-    font-size: 14px;
-    letter-spacing: 1px;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    letter-spacing: 0.04em;
+    white-space: normal;
   }
-
-
-  /* Step indicator */
 
   .step-indicator {
     width: 180px;
-
-    margin: 38px auto 12px;
-
+    margin: 24px auto 0;
     padding: 0 10px;
   }
 
@@ -977,10 +949,8 @@ button:focus-visible {
   .step-circle {
     width: 20px;
     height: 20px;
-
     border-width: 1.5px;
-
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .step-circle svg {
@@ -988,88 +958,81 @@ button:focus-visible {
     height: 12px;
   }
 
-
-  /* Previous step */
-
   .previous-step {
-    height: 230px;
-
+    height: auto;
+    min-height: 12.5rem;
     padding: 20px;
-
     border-radius: 8px;
   }
 
   .previous-step h3 {
     margin-bottom: 16px;
-
     font-size: 22px;
   }
 
   .previous-step p {
     margin: 4px 0;
-
-    font-size: 13px;
   }
 
-
-  /* Completion panel */
-
   .success-panel {
-    min-height: 350px;
+    min-height: 17rem;
   }
 
   .success-icon {
-    width: 72px;
-    height: 72px;
-
-    margin-bottom: 24px;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 16px;
   }
 
   .success-panel h2 {
-    margin-bottom: 16px;
-
-    font-size: 28px;
+    margin-bottom: 12px;
+    font-size: 1.75rem;
   }
 
   .success-panel p {
     margin-bottom: 12px;
-
-    font-size: 14px;
+    font-size: 0.9375rem;
   }
 
   .success-file-name {
-    margin: 4px 0 16px;
-    padding: 10px 16px;
-
+    margin: 4px 0 12px;
+    padding: 8px 12px;
     border-radius: 6px;
-
-    font-size: 13px;
+    font-size: 0.875rem;
   }
 
   .reset-button {
-    min-width: 150px;
-
-    margin-top: 20px;
+    min-width: min(150px, 100%);
+    margin-top: 16px;
   }
 }
 
+/* Stacked layout on phones */
+@media (max-width: 768px) {
+  .page-container {
+    width: min(100%, 37rem);
+    padding: clamp(0.875rem, 4vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 1rem;
+  }
 
-/* ==========================================
-   15. Small mobile screens
-   ========================================== */
+  .intro-illustration {
+    width: clamp(7rem, 34vw, 11rem);
+    max-width: 100%;
+    max-height: 7.75rem;
+  }
+}
 
 @media (max-width: 375px) {
-
   .page-container {
-    padding: 20px 12px;
+    padding: 1rem 0.75rem;
   }
 
   .upload-card {
-    padding: 20px 16px;
-  }
-
-  .intro-content h1 {
-    font-size: 24px;
+    padding: 1rem;
   }
 
   .action-buttons {
@@ -1078,15 +1041,12 @@ button:focus-visible {
 
   .file-preview {
     margin: 0 8px 8px;
-    padding: 8px;
-
     gap: 8px;
   }
 }
 
-
 /* ==========================================
-   16. Reduced motion preference
+   Reduced motion preference
    ========================================== */
 
 @media (prefers-reduced-motion: reduce) {

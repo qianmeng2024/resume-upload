@@ -1,132 +1,32 @@
-
 # Resume Upload Page
 
-A responsive resume upload page implemented with
-React, TypeScript and Vite based on the provided
-Figma design.
+A responsive React and TypeScript page for selecting an optional resume.
+File selection and validation happen in the browser.
 
-## Tech Stack
+## Run locally
 
-- React
-- TypeScript
-- Vite
-- CSS3
-- Lucide React
-- HTML5 File API
-
-## Features
-
-- Responsive two-column layout
-- Mobile-friendly single-column layout
-- Click-to-select file upload area
-- Drag-and-drop file selection
-- Resume file name and size display
-- Selected file removal
-- File extension validation
-- File size validation
-- Empty file validation
-- Button hover and active states
-- Step progress indicator
-- Optional resume selection
-- Completion feedback
-- Keyboard-accessible controls
-
-## Supported File Types
-
-- PDF
-- DOC
-- DOCX
-
-The maximum supported file size is 10 MB.
-
-## Getting Started
-
-Tested with Node.js 24 and npm 11.
-
-### Install Dependencies
+Use Node.js `^20.19.0 || >=22.12.0`. Open a terminal in the extracted
+`resume-upload` folder.
 
 ```bash
 npm ci
-```
-
-### Start Development Server
-
-```bash
 npm run dev
 ```
 
-Open the following URL in your browser:
+Open the URL printed by Vite, usually [localhost:5173](http://localhost:5173/).
 
-http://localhost:5173/
-
-### Build for Production
+## Check and preview
 
 ```bash
+npm run lint
 npm run build
-```
-
-### Preview Production Build
-
-```bash
 npm run preview
 ```
 
-## Project Structure
+## Try the flow
 
-```text
-resume-upload/
-├── public/
-│   ├── favicon.svg
-│   └── illustration.png
-├── src/
-│   ├── components/
-│   │   ├── StepIndicator.tsx
-│   │   └── UploadArea.tsx
-│   ├── App.css
-│   ├── App.tsx
-│   ├── index.css
-│   └── main.tsx
-├── index.html
-├── package.json
-├── vite.config.ts
-└── README.md
-```
+- Select or drag in one PDF, DOC, or DOCX file, up to 10 MB.
+- Check the file name and size. Remove it or replace it to try validation.
+- Move between the step previews, or choose **Finish** with or without a file.
 
-## Component Design
-
-### UploadArea
-
-Handles file selection, drag-and-drop events,
-file validation, file information display
-and file removal.
-
-### StepIndicator
-
-Displays the current step and the overall
-progress of the form.
-
-### App
-
-Manages application state, page layout,
-navigation and completion feedback.
-
-## Responsive Design
-
-The desktop version uses a two-column layout.
-
-On smaller screens, the page automatically
-switches to a single-column layout using
-CSS media queries.
-
-## Implementation Notes
-
-This project is a front-end implementation.
-
-Selected files are stored temporarily in React
-state and are not uploaded to any external server.
-
-The previous steps are demonstration placeholders
-because only the final resume upload page was
-provided in the design.
-
-The page loads its illustration from `public/illustration.png`.
+The selected file stays in memory until you remove it, restart, or reload.
