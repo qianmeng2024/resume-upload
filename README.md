@@ -598,3 +598,8 @@ package.json defines lint and build scripts, not a test script.
 ## Contributing
 
 Check the picker and step navigation at phone and desktop widths. Run
+`npm run lint` and `npm run build` before submitting a pull request.
+
+## License
+
+No repository-wide code license is declared.
