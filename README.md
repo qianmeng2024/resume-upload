@@ -1,605 +1,574 @@
-# Resume Upload Page
+# 简历上传页面
 
-## Overview
+## 概述
 
-A responsive React and TypeScript page for selecting an optional resume.
-File selection and validation happen in the browser.
+使用 React 和 TypeScript 构建的响应式页面，供用户选择简历。简历为选填项，文件选择与校验均在浏览器中完成。
 
-The page presents a three step application flow. The first two steps are
-navigation previews. The final step lets the user choose a resume or finish
-without one. This repository implements the front end only.
+页面展示三步申请流程。前两步用于预览步骤导航，最后一步可选择简历，也可直接完成。仓库实现的是前端部分。
 
-## Installation
+## 安装
 
-Use Node.js `^20.19.0 || >=22.12.0`. Open a terminal in the extracted
-`resume-upload` folder.
+使用 Node.js `^20.19.0 || >=22.12.0`。解压后，在 `resume-upload` 目录打开终端。
 
 ```bash
 npm ci
 ```
 
-## Usage
+## 使用
 
 ```bash
 npm run dev
 ```
 
-Open the URL printed by Vite, usually [localhost:5173](http://localhost:5173/).
+打开 Vite 输出的地址，通常是 [localhost:5173](http://localhost:5173/)。
 
-### Preview the production build
+### 预览生产构建
 
 ```bash
 npm run build
 npm run preview
 ```
 
-### Try the form
+### 试用表单
 
-- Select or drag in one PDF, DOC, or DOCX file, up to 10 MB.
-- Check the file name and size. Remove it or replace it to try validation.
-- Move between the step previews, or choose **Finish** with or without a file.
+- 选择或拖入一个不超过 10 MB 的 PDF、DOC 或 DOCX 文件。
+- 查看文件名和大小。移除或替换文件可测试校验行为。
+- 在各步骤预览之间切换。无论是否选择文件，均可点击 **Finish**。
 
-The selected file stays in memory until you remove it, restart, or reload.
+所选文件保留在内存中，直到用户移除文件、重新开始或刷新页面。
 
-## Application flow
+## 应用流程
 
-1. Move through the three steps with **Last step** and **Next step**.
-2. On the upload step, choose or drag in a resume.
-3. Review the file name and size, then replace or remove the file if needed.
-4. Select **Finish** with or without a file.
-5. Reset from the completion view to try again.
+1. 使用 **Last step** 和 **Next step** 在三个步骤之间切换。
+2. 在上传步骤选择或拖入简历。
+3. 查看文件名和大小，按需替换或移除文件。
+4. 无论是否选择文件，均可点击 **Finish**。
+5. 在完成页面重置流程，再试一次。
 
-The progress indicator exposes the current step to assistive technology. Errors
-are announced, and the selected file stays in browser memory.
+进度指示器会向辅助技术提供当前步骤。界面会播报错误提示，所选文件保留在浏览器内存中。
 
-## File selection behavior
+## 文件选择行为
 
-| Situation | Result |
+| 情况 | 结果 |
 | --- | --- |
-| One PDF, DOC, or DOCX under or equal to 10 MB | Shows the selected file |
-| Any other file extension | Displays an accepted file type message |
-| Empty file | Displays an empty file message |
-| File larger than 10 MB | Displays a size limit message |
-| More than one file selected | Requests exactly one file |
-| User removes a valid selection | Clears the preview and reports removal |
-| User finishes without a file | Shows the no-file completion state |
+| 选择一个不超过 10 MB 的 PDF、DOC 或 DOCX 文件 | 显示所选文件 |
+| 使用其他文件扩展名 | 提示支持的文件类型 |
+| 选择空文件 | 提示文件为空 |
+| 选择超过 10 MB 的文件 | 提示大小限制 |
+| 同时选择多个文件 | 提示只能选择一个文件 |
+| 移除一个有效文件 | 清除预览并提示已移除文件 |
+| 未选文件即完成 | 显示未选择文件的完成状态 |
 
-The extension check uses the filename suffix. This page does not inspect the
-file contents to confirm its format. The selected `File` is held in browser
-memory and is not uploaded to a server by this project.
+扩展名校验依据文件名后缀。页面不会检查文件内容来确认实际格式。所选的 `File` 对象保留在浏览器内存中，本项目不向服务器上传文件。
 
-## Project structure
+## 项目结构
 
-| Path | Purpose |
+| 路径 | 用途 |
 | --- | --- |
-| `src/App.tsx` | Step navigation, selection state, and completion view |
-| `src/App.css` | Page layout, card styling, and responsive presentation |
-| `src/index.css` | Shared browser styles and accessibility helpers |
-| `src/components/UploadArea.tsx` | Picker, drag and drop, validation, file preview |
-| `src/components/StepIndicator.tsx` | Three step progress display |
-| `public/illustration.png` | Decorative illustration used by the page |
-| `index.html` | Browser document entry point |
-| `vite.config.ts` | Vite development and build configuration |
+| `src/App.tsx` | 步骤导航、文件选择状态和完成页面 |
+| `src/App.css` | 页面布局、卡片样式、响应式呈现 |
+| `src/index.css` | 全局样式和无障碍辅助样式 |
+| `src/components/UploadArea.tsx` | 文件选择器、拖放、校验和文件预览 |
+| `src/components/StepIndicator.tsx` | 三个步骤的进度显示 |
+| `public/illustration.png` | 页面装饰插图 |
+| `index.html` | 浏览器文档入口 |
+| `vite.config.ts` | Vite 开发与构建配置 |
 
-## Useful commands
+## 常用命令
 
 ```bash
 npm run lint
 npm run build
 ```
 
-`npm run lint` checks the TypeScript and React source with Oxlint.
-`npm run build` runs the TypeScript project build and creates the production
-assets in `dist/`. Start `npm run preview` after a successful build to view
-those assets through Vite's preview server.
+`npm run lint` 使用 Oxlint 检查 TypeScript 和 React 源码。`npm run build` 构建 TypeScript 项目并将生产资源输出到 `dist/`。构建成功后，可运行 `npm run preview`，通过 Vite 预览服务器查看构建结果。
 
-## Troubleshooting
+## 常见问题排查
 
-| Symptom | What to check |
+| 现象 | 检查方法 |
 | --- | --- |
-| `npm ci` cannot resolve a package | Confirm network access and use the Node version listed above |
-| `npm run dev` says the port is busy | Stop the other process or accept Vite's suggested alternate port |
-| The page has no styles or images | Open the Vite URL and check the browser console for missing assets |
-| A file is rejected | Confirm its filename ends in `.pdf`, `.doc`, or `.docx` and it is at most 10 MB |
-| The build reports TypeScript errors | Run `npm ci` to restore locked dependencies, then run `npm run build` again |
+| `npm ci` 无法解析某个包 | 确认网络可访问，并使用上文要求的 Node.js 版本 |
+| `npm run dev` 提示端口被占用 | 关闭占用端口的进程，或使用 Vite 建议的备用端口 |
+| 页面未显示样式或图片 | 打开 Vite 提供的地址，在浏览器控制台检查资源是否加载失败 |
+| 文件未通过校验 | 确认文件名以 `.pdf`、`.doc` 或 `.docx` 结尾，且文件大小不超过 10 MB |
+| 构建出现 TypeScript 错误 | 运行 `npm ci` 恢复锁定的依赖，再运行 `npm run build` |
 
-The page is a visual form prototype. It does not parse resumes, persist an
-application, authenticate users, or send files to a backend service.
+页面是表单界面原型，不解析简历、持久化申请记录、验证用户身份或将文件发送到后端服务。
 
+## 操作指引
 
-## Guided user journey
+### 从上传页面开始
 
-### Start on the upload screen
+- 打开终端输出的本地 Vite 地址。
+- 进度指示器初始显示第 3 步，共 3 步。
+- 上传卡片可选择文件，也可直接完成。
+- 简介说明文件会保留在当前设备上。
+- 原型不包含登录或上传请求。
 
-- Open the local Vite address printed in the terminal.
-- The progress indicator starts at the third of three steps.
-- The upload card offers file selection and optional completion.
-- The introductory text says the file remains on this device.
-- No sign-in or upload request is part of this prototype.
+### 在步骤预览间切换
 
-### Navigate the step previews
+- 点击 **Last step** 查看第 2 步预览。
+- 点击 **Next step** 回到第 3 步。
+- 继续向前回退，直到第 1 步。
+- 在第 1 步，**Last step** 按钮不可用。
+- 进度指示器随当前步骤更新。
+- 前两步不采集额外的表单字段。
+- 切换步骤时，有效文件仍保存在 `App` 的状态中。
+- 上传控件只在最后一步出现。
 
-- Select Last step to view the second step preview.
-- Select Next step to return to the third step.
-- Continue backward until the first step is reached.
-- Last step is disabled at step one.
-- The progress indicator updates as the current step changes.
-- The first two steps do not collect additional form fields.
-- A valid selection remains in App state while navigating.
-- The upload control appears only on the final step.
+### 选择文件并完成
 
-### Select a file and finish
+- 通过文件选择器选择一个文件，或将文件拖入页面。
+- 查看显示的文件名和格式化后的大小。
+- 按需移除或替换所选文件。
+- 无论是否选择文件，均可点击 **Finish**。
+- 完成提示会说明是否已选择文件。
+- 点击 **Start again** 清除 `File` 并返回第 3 步。
+- 刷新页面会重置保存在内存中的应用状态。
 
-- Choose one file through the picker or drag and drop.
-- Review the visible file name and formatted size.
-- Remove or replace the selection if needed.
-- Select Finish with or without a file.
-- The completion message reflects whether a file was selected.
-- Select Start again to clear the File and return to step three.
-- Refreshing the page resets the in-memory application state.
+## 文件校验规则
 
-## File validation reference
+上传组件会校验所选文件。如果浏览器提供的列表中含有多个文件，组件会拒绝本次选择。
 
-The upload component validates the first selected file and rejects multiple
-files when the browser provides more than one item.
-
-| Validation check | Accepted condition | User-facing result |
+| 校验项 | 通过条件 | 提示或结果 |
 | --- | --- | --- |
-| Number of files | Exactly one | Multiple files are rejected |
-| Filename suffix | .pdf, .doc, or .docx | Other suffixes are rejected |
-| File byte length | Greater than zero | Empty files are rejected |
-| Maximum size | At most 10 × 1024 × 1024 bytes | Larger files are rejected |
-| Selection state | Valid file object | Name and size are displayed |
+| 文件数量 | 恰好一个 | 同时选择多个文件时不予接受 |
+| 文件名后缀 | `.pdf`、`.doc` 或 `.docx` | 不接受其他后缀 |
+| 文件字节数 | 大于零 | 不接受空文件 |
+| 文件大小上限 | 不超过 10 × 1024 × 1024 字节 | 不接受超限文件 |
+| 选择状态 | 有效文件对象 | 显示文件名和大小 |
 
-The extension comparison is case-insensitive because the name is converted to
-lowercase before checking the accepted suffixes.
+比较后缀前会将文件名转成小写，因此不区分大小写。
 
-The size check uses bytes. Ten megabytes in the implementation is 10,485,760
-bytes. A file exactly at that byte limit is accepted.
+大小检查以字节为单位。实现中的 10 MB 等于 10,485,760 字节。恰好达到限制的文件仍可通过。
 
-The picker has an accept hint for common resume types. The application also
-checks the selected filename after selection. The browser hint alone is not the
-validation rule.
+文件选择器使用 `accept` 提示常见简历格式。应用在文件选定后仍会检查文件名，独立执行校验。
 
-The component does not inspect a document's internal file signature.
+组件不会检查文档内部的文件签名。
 
-The component does not open, parse, scan, or render a resume.
+组件不会打开、解析、扫描或渲染简历。
 
-The client-side validation improves feedback but is not a server security
-boundary. Any future upload service must validate input again on the server.
+客户端校验用于提供即时反馈。将来若接入上传服务，必须在服务端重新校验输入。
 
-The component selects the first item only after confirming there is a single
-item in the file list.
+组件确认文件列表中恰好只有一个文件后，才会选择列表中的第一项。
 
-When the file picker is closed without a selection, the component keeps its
-existing selection and does not create a new error.
+如果关闭文件选择器时没有选择文件，组件会保留原有文件，也不会产生新的错误提示。
 
-When a valid file is removed, the selected File value becomes null.
+移除有效文件后，所选 `File` 的值变为 `null`。
 
-When a user chooses another valid file, the prior File reference is replaced.
+选择另一个有效文件后，新的 `File` 引用会取代原引用。
 
-When validation fails, the component shows the error and preserves the current
-valid selection.
+校验失败时，组件会显示错误并保留当前已通过校验的文件。
 
-## File size formatting
+## 文件大小格式
 
-The displayed size is formatted for readability.
+界面会将大小格式化，以便阅读。
 
-| File length | Display style |
+| 文件字节数 | 显示方式 |
 | ---: | --- |
-| Less than 1,024 bytes | Whole bytes |
-| At least 1,024 and below 1 MiB | One decimal place in KB |
-| At least 1 MiB | Two decimal places in MB |
+| 小于 1,024 字节 | 显示整数，单位为字节 |
+| 至少 1,024 字节且小于 1 MiB | 以 KB 显示，保留一位小数 |
+| 至少 1 MiB | 以 MB 显示，保留两位小数 |
 
-The displayed value is a label for the selected local file.
+这个数值是所选本地文件的大小标签。
 
-It does not represent an upload progress measurement.
+该数值不表示上传进度。
 
-There is no upload progress because the page does not upload the file.
+页面不会上传文件，因此没有文件上传进度。
 
-The underlying validation always uses the original byte length.
+实际校验始终使用原始字节数。
 
-## Component responsibilities
+## 组件职责
 
-### App component
+### App 组件
 
-- Holds the currently selected File or null.
-- Holds the current step number.
-- Holds whether the user has finished.
-- Decides whether to show the upload area or a step preview.
-- Moves forward through the two preview steps.
-- Finishes from the upload step.
-- Resets the selection and returns to the upload step.
-- Moves focus to the new card title after the screen changes.
-- Passes the File and selection callback to UploadArea.
-- Passes current and total steps to StepIndicator.
-- Displays a completion message that reflects the current selection.
-- Does not make a network request.
+- 保存当前所选的 `File`，或保存 `null`。
+- 保存当前步骤编号。
+- 保存用户是否已完成流程。
+- 决定显示上传区域还是步骤预览。
+- 在两个预览步骤中逐步前进。
+- 在上传步骤完成流程。
+- 清除文件选择并返回上传步骤。
+- 界面切换后将焦点移到新的卡片标题。
+- 将 `File` 和选择回调传给 `UploadArea`。
+- 将当前步骤和总步骤数传给 `StepIndicator`。
+- 根据当前选择显示相应的完成提示。
+- 不发起网络请求。
 
-### UploadArea component
+### UploadArea 组件
 
-- Provides the hidden file input.
-- Opens the picker from an accessible button.
-- Accepts drag and drop of local files.
-- Tracks drag state for visual feedback.
-- Validates file count, suffix, size, and empty selection.
-- Reports a valid file through the supplied callback.
-- Displays validation feedback.
-- Displays a selected file preview.
-- Allows replacing or removing the selection.
-- Clears the native input after selection so the same file can be selected again.
-- Creates instance-specific accessibility IDs with useId.
-- Does not upload the file.
+- 提供隐藏的文件输入控件。
+- 使用支持无障碍操作的按钮打开文件选择器。
+- 接收拖入的本地文件。
+- 跟踪拖放状态并提供视觉反馈。
+- 检查文件数量、文件名后缀、大小和空文件。
+- 通过传入的回调报告有效文件。
+- 显示校验反馈。
+- 预览所选文件。
+- 支持替换或移除所选文件。
+- 选定后清空原生文件输入控件，允许再次选择同一个文件。
+- 使用 `useId` 为每个实例生成独立的无障碍标识符。
+- 不上传文件。
 
-### StepIndicator component
+### StepIndicator 组件
 
-- Receives the current step and total number of steps.
-- Clamps the displayed current step to a valid range.
-- Calculates the filled track percentage.
-- Marks completed, current, and pending steps.
-- Uses a check icon for completed steps.
-- Exposes progressbar semantics.
-- Announces the step value to assistive technology.
-- Treats the decorative track and circles as hidden from screen readers.
+- 接收当前步骤和总步骤数。
+- 将当前步骤的显示值限制在有效范围内。
+- 计算进度轨道已填充的百分比。
+- 标记已完成、当前和待完成的步骤。
+- 用对勾图标表示已完成的步骤。
+- 提供 `progressbar` 的无障碍语义。
+- 向辅助技术播报当前步骤值。
+- 对屏幕阅读器隐藏装饰性的进度轨道和圆点。
 
-## State transitions
+## 状态转换
 
-| Current state | Action | Next state |
+| 当前状态 | 操作 | 下一状态 |
 | --- | --- | --- |
-| Step one | Select Next step | Step two |
-| Step two | Select Last step | Step one |
-| Step two | Select Next step | Step three |
-| Step three with no file | Select Finish | Completed without a file |
-| Step three with a file | Select Finish | Completed with a file |
-| Any completed state | Select Start again | Step three with no file |
-| Upload step with a valid file | Select Remove | Upload step with no file |
-| Upload step with a valid file | Select a replacement | Upload step with replacement |
-| Upload step | Choose invalid file | Upload step with validation message |
+| 第 1 步 | 点击 **Next step** | 第 2 步 |
+| 第 2 步 | 点击 **Last step** | 第 1 步 |
+| 第 2 步 | 点击 **Next step** | 第 3 步 |
+| 第 3 步，未选择文件 | 点击 **Finish** | 完成，未选择文件 |
+| 第 3 步，已选择文件 | 点击 **Finish** | 完成，已选择文件 |
+| 任意完成状态 | 点击 **Start again** | 第 3 步，未选择文件 |
+| 上传步骤，已有有效文件 | 点击 **Remove** | 上传步骤，未选择文件 |
+| 上传步骤，已有有效文件 | 选择替换文件 | 上传步骤，显示替换后的文件 |
+| 上传步骤 | 选择无效文件 | 上传步骤，显示校验提示 |
 
-Step navigation uses bounded state updates. The current step cannot become less
-than one or greater than the total step count.
+步骤导航限制了状态更新的范围。当前步骤最小为 1，最大为总步骤数。
 
-The completed state is managed separately from the numeric step.
+完成状态与数字步骤分别管理。
 
-The selected File remains available while moving between step previews.
+在预览步骤之间切换时，所选的 `File` 仍然可用。
 
-Finishing does not require a file selection.
+没有选择文件也可以完成流程。
 
-Starting again clears both the finished state and the selected file.
+重新开始会清除完成状态和所选文件。
 
-## Accessibility and keyboard review
+## 无障碍与键盘操作检查
 
-The interface includes several accessible interaction details. Review them
-when changing the upload area, step controls, or completion view.
+界面包含多处无障碍交互设计。修改上传区域、步骤控件或完成页面时，请核对以下内容。
 
-### Keyboard checks
+### 键盘操作检查
 
-- Use Tab to move through the interactive controls.
-- Use Shift+Tab to move backward through the controls.
-- Confirm the upload trigger can be activated with Enter.
-- Confirm the upload trigger can be activated with Space.
-- Use the native file picker to select a local file.
-- Confirm the remove button can be reached with the keyboard.
-- Confirm step buttons have visible focus styling.
-- Confirm the disabled Last step button cannot be activated on step one.
-- Confirm focus moves to the card heading when the screen changes.
-- Confirm Start again is reachable from the completion screen.
-- Confirm focus order follows the visual reading order.
-- Confirm no keyboard trap appears in the page.
+- 使用 Tab 在交互控件间依次移动。
+- 使用 Shift+Tab 在控件间反向移动。
+- 确认按 Enter 可以激活文件选择按钮。
+- 确认按空格键可以激活文件选择按钮。
+- 使用原生文件选择器选择本地文件。
+- 确认可以用键盘聚焦移除按钮。
+- 确认步骤按钮有明显的聚焦样式。
+- 确认第 1 步禁用的 **Last step** 按钮无法激活。
+- 确认界面切换时焦点移到卡片标题。
+- 确认在完成页面可以聚焦 **Start again**。
+- 确认焦点顺序与视觉阅读顺序一致。
+- 确认键盘焦点不会困在页面的某个区域。
 
-### Screen reader checks
+### 屏幕阅读器检查
 
-- Confirm the progress bar announces its current and maximum values.
-- Confirm the progress bar gives a readable step label.
-- Confirm the file picker has a descriptive accessible name.
-- Confirm help text is associated with the picker.
-- Confirm validation messages are announced as alerts.
-- Confirm the decorative upload icon is hidden from assistive technology.
-- Confirm the completion heading receives focus after finishing.
-- Confirm the completion message indicates whether a file was selected.
-- Confirm the selected filename is available as text.
-- Confirm the illustration has alternative text.
-- Confirm decorative step markers do not duplicate the progress announcement.
-- Confirm control names remain meaningful without visual context.
+- 确认进度条会播报当前值和最大值。
+- 确认进度条提供易于理解的步骤标签。
+- 确认文件选择器有描述性无障碍名称。
+- 确认辅助说明与文件选择器关联。
+- 确认校验信息会作为警示播报。
+- 确认装饰性的上传图标对辅助技术隐藏。
+- 确认结束流程后，焦点移到完成页面的标题上。
+- 确认完成提示说明是否选择了文件。
+- 确认所选文件名可以作为文本读取。
+- 确认插图有替代文本。
+- 确认装饰性的步骤标记不会导致重复播报进度。
+- 确认脱离视觉上下文后，控件的名称仍可理解。
 
-### Visual accessibility checks
+### 视觉无障碍检查
 
-- Confirm text remains readable at browser zoom.
-- Confirm keyboard focus is visible on each interactive control.
-- Confirm error text is distinguishable without relying on color alone.
-- Confirm button labels are not clipped at narrow widths.
-- Confirm the selected file name can be identified if it is long.
-- Confirm icons do not replace the accessible name of a control.
-- Confirm reduced motion preferences are respected if animations are added.
-- Confirm the progress indicator retains sufficient contrast.
-- Confirm required controls are not distinguished only by color.
-- Confirm the page remains usable when images fail to load.
+- 确认缩放浏览器后，文字仍可阅读。
+- 确认可看出每个交互控件何时获得键盘焦点。
+- 确认无需只靠颜色也能辨认错误文字。
+- 确认窄屏下按钮标签没有被截断。
+- 确认即使文件名较长，也能辨认所选文件。
+- 确认控件即使用了图标，也保留无障碍名称。
+- 如果增加动画，确认尊重用户的减少动态效果偏好。
+- 确认进度指示器保持足够的对比度。
+- 确认重要控件无需只靠颜色就能区分。
+- 确认图片加载失败时，页面仍可使用。
 
-## Responsive layout review
+## 响应式布局检查
 
-The styles use a centered page frame, aspect ratio, and container-relative
-sizing. Review both wide and narrow browser windows.
+样式采用居中的页面框架、宽高比及相对容器的尺寸。请分别检查宽屏和窄屏浏览器窗口。
 
-- Confirm both the introduction and upload card remain visible.
-- Check that the card does not cover the progress indicator.
-- Check that long filenames do not cover action buttons.
-- Verify error and helper text wrap without clipping.
-- Verify controls remain reachable at narrow widths.
-- Check whether scrolling is available when content needs more space.
-- Inspect layout at 125 and 150 percent browser zoom.
-- Check the illustration does not obscure text or controls.
-- Record viewport dimensions when reporting a visual issue.
-- Test the production preview as well as the development server.
+- 确认简介和上传卡片仍然可见。
+- 检查卡片是否遮住进度指示器。
+- 检查较长的文件名是否遮住操作按钮。
+- 确认错误提示和辅助说明可正常换行，不会被截断。
+- 确认窄屏下仍可操作各控件。
+- 内容需要更多空间时，检查页面是否可以滚动。
+- 在浏览器缩放比例为 125% 和 150% 时检查布局。
+- 确认插图没有遮住文字或控件。
+- 报告视觉问题时记录视口尺寸。
+- 分别在生产预览和开发服务器中测试。
 
-The repository does not prescribe a single manual viewport size.
+仓库不限定手动测试时的视口尺寸。
 
-## Project file map
+## 项目文件一览
 
-| File | Responsibility |
+| 文件 | 职责 |
 | --- | --- |
-| package.json | Project name, dependencies, and npm scripts |
-| package-lock.json | Locked dependency tree for reproducible install |
-| index.html | HTML document and mount point |
-| src/main.tsx | React root and global stylesheet imports |
-| src/App.tsx | Application state and screen flow |
-| src/App.css | Page and component presentation |
-| src/index.css | Global reset and accessible hidden text helper |
-| src/components/UploadArea.tsx | File selection and validation |
-| src/components/StepIndicator.tsx | Progress display and step labels |
-| public/illustration.png | Decorative page illustration |
-| public/icons.svg | Local icon symbols |
-| vite.config.ts | Vite build and development configuration |
-| tsconfig.json | TypeScript project configuration |
-| .oxlintrc.json | Lint rule configuration |
+| `package.json` | 项目名称、依赖和 npm 脚本 |
+| `package-lock.json` | 锁定依赖树，便于复现安装过程 |
+| `index.html` | HTML 文档和挂载点 |
+| `src/main.tsx` | React 根节点和全局样式导入 |
+| `src/App.tsx` | 应用状态与页面流程 |
+| `src/App.css` | 页面与组件的呈现样式 |
+| `src/index.css` | 全局样式重置，以及供辅助技术读取的隐藏文字样式 |
+| `src/components/UploadArea.tsx` | 文件选择与校验 |
+| `src/components/StepIndicator.tsx` | 进度显示和步骤标签 |
+| `public/illustration.png` | 页面装饰插图 |
+| `public/icons.svg` | 本地图标符号 |
+| `vite.config.ts` | Vite 构建和开发配置 |
+| `tsconfig.json` | TypeScript 项目配置 |
+| `.oxlintrc.json` | 静态检查规则配置 |
 
-The React source is under src. Static files intended to be copied directly to
-the build output are under public.
+React 源码位于 `src`。需要直接复制到构建产物中的静态文件位于 `public`。
 
-Do not edit package-lock.json by hand. Use npm commands that update the lock
-file when dependencies intentionally change.
+请勿手动编辑 `package-lock.json`。需要调整依赖时，用 npm 命令更新锁文件。
 
-## Development commands in detail
+## 开发命令详解
 
-### Install dependencies
+### 安装依赖
 
-- Open a terminal in the folder containing package.json.
-- Confirm the Node.js version listed in Installation.
-- Run npm ci to install the locked dependency tree.
-- Run npm ci after changing machines or cleaning node_modules.
-- Wait for the command to finish before starting Vite.
+- 在包含 `package.json` 的目录打开终端。
+- 确认 Node.js 版本符合安装要求。
+- 运行 `npm ci` 安装锁定的依赖树。
+- 换用其他设备或清理 `node_modules` 后，重新运行 `npm ci`。
+- 等待命令完成，再启动 Vite。
 
-### Start Vite
+### 启动 Vite
 
-- Run npm run dev.
-- Open the address printed in the terminal.
-- Keep the terminal open during use.
-- If the default port is busy, use the alternate address Vite prints.
-- Restart Vite after changing its configuration.
+- 运行 `npm run dev`。
+- 打开终端输出的地址。
+- 使用期间保持终端运行。
+- 默认端口被占用时，使用 Vite 输出的备用地址。
+- 修改 Vite 配置后重启服务。
 
-### Check and build
+### 检查与构建
 
-- Run npm run lint to check the source with Oxlint.
-- Run npm run build to type-check and produce dist assets.
-- Run npm run preview to serve the generated build locally.
-- Confirm styles and images load in the preview.
-- Rebuild after changing application files.
-- Preview is a local check, not permanent hosting.
+- 运行 `npm run lint`，使用 Oxlint 检查源码。
+- 运行 `npm run build` 进行类型检查并生成 `dist` 资源。
+- 运行 `npm run preview`，在本地访问生成的构建产物。
+- 确认预览中的样式和图片加载正常。
+- 修改应用文件后重新构建。
+- 预览服务器用于本地检查。
 
-| Script | Purpose |
+| 脚本 | 用途 |
 | --- | --- |
-| npm run dev | Start the Vite development server |
-| npm run lint | Run Oxlint |
-| npm run build | TypeScript check and production build |
-| npm run preview | Serve generated assets for local preview |
+| `npm run dev` | 启动 Vite 开发服务器 |
+| `npm run lint` | 运行 Oxlint |
+| `npm run build` | 运行 TypeScript 检查并生成生产构建 |
+| `npm run preview` | 在本地预览生成的资源 |
 
-## Troubleshooting guide
+## 故障排查指南
 
-| Symptom | Check |
+| 现象 | 检查方法 |
 | --- | --- |
-| npm is not found | Install Node.js, reopen the terminal, and check PATH |
-| npm ci fails | Check network access and run from the project root |
-| Vite page will not load | Confirm the server is running at its printed address |
-| File type error appears | Check for PDF, DOC, or DOCX filename suffix |
-| Empty file is rejected | Select a nonempty file |
-| Size error appears | Check the limit of 10 MiB in bytes |
-| Multiple selection is rejected | Choose exactly one file |
-| Filename is missing | Confirm the file passed validation |
-| Same file must be chosen again | Reopen the picker after the input is cleared |
-| Step seems stuck | Check disabled state and browser console |
-| Production preview differs | Rebuild and inspect missing asset paths |
-| Illustration is missing | Check public assets and the browser console |
+| 找不到 npm | 安装 Node.js，重新打开终端，并检查 `PATH` |
+| `npm ci` 失败 | 检查网络连接，并确认从项目根目录运行命令 |
+| Vite 页面无法加载 | 确认服务正在终端输出的地址运行 |
+| 提示文件类型错误 | 检查文件名是否带有 PDF、DOC 或 DOCX 对应的后缀 |
+| 空文件未通过校验 | 选择一个非空文件 |
+| 提示文件大小错误 | 按字节确认文件是否超过 10 MiB |
+| 同时选择多个文件未通过校验 | 只选择一个文件 |
+| 未显示文件名 | 确认文件已通过校验 |
+| 需要再次选择同一个文件 | 文件输入控件重置后重新打开选择器 |
+| 步骤似乎无法切换 | 检查按钮是否已禁用，并查看浏览器控制台 |
+| 生产预览与开发页面不同 | 重新构建，检查未加载资源的路径 |
+| 插图未显示 | 检查 `public` 中的静态资源和浏览器控制台 |
 
-The application checks filename suffix and byte size. It does not inspect
-document contents. A future server should repeat validation on the server.
+应用检查文件名后缀和字节数，不检查文档内容。将来接入服务时，还应在服务端进行校验。
 
-If the build reports TypeScript errors, restore the locked dependencies with
-npm ci, then run npm run build again.
+若构建出现 TypeScript 错误，先用 `npm ci` 恢复锁定的依赖，再运行 `npm run build`。
 
-## Customization guide
+## 自定义指南
 
-### Change accepted formats
+### 更改支持的格式
 
-- Update the accepted suffix list in UploadArea.
-- Update the file input accept hint.
-- Update the upload instructions and error message.
-- Update this README's validation table.
-- Check upper and lowercase filenames.
-- Remember that suffix validation does not confirm file contents.
+- 更新 `UploadArea` 中允许的文件名后缀列表。
+- 更新文件输入控件的 `accept` 提示。
+- 更新上传说明和错误提示。
+- 更新本 README 的校验表。
+- 检查大小写不同的文件名。
+- 文件后缀无法确认文件内容。
 
-### Change the maximum size
+### 更改文件大小上限
 
-- Update the byte limit constant.
-- Update the visible error message and instructions.
-- Check a file below, at, and above the new limit.
-- Keep displayed size formatting separate from exact validation.
+- 更新字节数上限常量。
+- 更新界面中的错误提示和说明。
+- 分别用小于、等于和大于新上限的文件测试。
+- 将界面显示的格式化大小与精确的大小校验分开处理。
 
-### Add an application step
+### 添加申请步骤
 
-- Define what data the new step collects.
-- Add state and controls for its fields.
-- Update total steps and navigation bounds.
-- Preserve state when navigating backward.
-- Update progress semantics and the README flow.
-- Test keyboard focus and error announcement behavior.
+- 定义新步骤采集的数据。
+- 为相应字段添加状态和控件。
+- 更新总步骤数和导航的允许范围。
+- 回退步骤时保留状态。
+- 更新进度的无障碍语义，以及 README 中的流程说明。
+- 测试键盘焦点与错误提示的播报。
 
-### Add a server upload
+### 添加服务端上传功能
 
-This project currently stores the File in browser state only.
+项目目前只将 `File` 保存在浏览器状态中。
 
-- Define the authenticated endpoint and error responses.
-- Repeat file type and size validation on the server.
-- Define storage, retention, access, and deletion behavior.
-- Explain the data flow before the browser sends a file.
-- Add upload status, retry behavior, and integration tests.
-- Update privacy text only after the service exists.
+- 定义需要认证的接口和错误响应。
+- 在服务端再次校验文件类型和大小。
+- 定义存储方式、保留期限、访问与删除规则。
+- 在浏览器发送文件前，说明数据流向。
+- 添加上传状态、重试机制和集成测试。
+- 服务实现后再更新隐私说明。
 
-## Example review scenarios
+## 示例检查场景
 
-| Scenario | Expected user-visible behavior |
+| 场景 | 预期的用户可见行为 |
 | --- | --- |
-| Finish immediately | Completion state explains no file was selected |
-| Select a PDF | Name and size appear in the file preview |
-| Select a DOC file | File is accepted when it meets the size rule |
-| Select a DOCX file | File is accepted when it meets the size rule |
-| Select a PNG file | File type error appears |
-| Select an empty document | Empty file error appears |
-| Select a file over 10 MB | Size error appears |
-| Select two files | A single-file error appears |
-| Remove a selected file | Preview clears and status reports removal |
-| Replace with another valid file | The new name and size appear |
-| Replace with an invalid file | Error appears and current valid selection remains |
-| Navigate backward | The current selection remains in React state |
-| Finish with a file | Completion message includes local selection state |
-| Start again | File selection and completion state reset |
-| Reload after finishing | The app returns to its initial in-memory state |
-| Zoom the page | Controls remain operable and readable |
-| Use keyboard only | Picker, remove, navigation, and reset can be reached |
-| Disable JavaScript | The React application cannot operate |
-| Block the illustration | Main controls and instructions remain available |
-| Open production preview | Generated assets load from the preview server |
+| 直接完成 | 完成页面说明未选择文件 |
+| 选择 PDF 文件 | 文件预览显示文件名和大小 |
+| 选择 DOC 文件 | 文件大小满足要求时通过校验 |
+| 选择 DOCX 文件 | 文件大小满足要求时通过校验 |
+| 选择 PNG 文件 | 提示文件类型错误 |
+| 选择空文档 | 提示文件为空 |
+| 选择超过 10 MB 的文件 | 提示文件超过大小限制 |
+| 同时选择两个文件 | 提示只能选择一个文件 |
+| 移除所选文件 | 清除预览并提示已移除文件 |
+| 替换为另一个有效文件 | 显示新文件名和大小 |
+| 尝试替换为无效文件 | 显示错误，同时保留原来的有效文件 |
+| 回退到前面的步骤 | 当前选择仍保留在 React 状态中 |
+| 选择文件后完成 | 完成提示说明已在本地选择文件 |
+| 重新开始 | 重置文件选择和完成状态 |
+| 完成后刷新页面 | 应用恢复初始内存状态 |
+| 缩放页面 | 控件仍可操作，文字仍可读 |
+| 仅使用键盘 | 可操作文件选择器、移除按钮、步骤导航和重置 |
+| 禁用 JavaScript | React 应用无法运行 |
+| 阻止插图加载 | 主要控件和操作说明仍可用 |
+| 打开生产预览 | 构建产物从预览服务器正常加载 |
 
-## Frequently asked questions
+## 常见问题
 
-### Does the page upload a file?
+### 页面会上传文件吗？
 
-No. It selects and validates a local browser File object.
+页面选择并校验浏览器中的本地 `File` 对象，不发送文件。
 
-### Does the page extract resume text?
+### 页面会提取简历中的文字吗？
 
-No. There is no document parser in the project.
+项目未包含文档解析器。
 
-### Where is the file stored?
+### 文件存储在哪里？
 
-It remains in component memory while the page is loaded.
+页面打开期间，文件保留在组件内存中。
 
-### Does selection survive reload?
+### 刷新后仍会保留所选文件吗？
 
-No. Reload resets the React state.
+刷新会重置 React 状态。
 
-### Can the user finish without a file?
+### 用户能不选择文件就完成吗？
 
-Yes. Finish is available without a selection.
+没有选择文件时也可点击 **Finish**。
 
-### Why are there two step previews?
+### 为什么有两个步骤预览？
 
-They demonstrate navigation in the provided front-end design.
+用来演示所提供前端设计中的步骤导航。
 
-### Does the component inspect the file signature?
+### 组件会检查文件签名吗？
 
-No. It checks the suffix and byte size.
+组件检查后缀和字节数。
 
-### Is suffix checking enough for production?
+### 生产环境仅检查后缀够吗？
 
-No. A server must repeat validation and inspect its own requirements.
+服务端必须重新校验文件，并按自身要求检查内容。
 
-### What does Start again clear?
+### Start again 会清除什么？
 
-It clears the selected File and completion state and returns to step three.
+清除所选的 `File` 和完成状态，返回第 3 步。
 
-### How does the screen reader learn the current step?
+### 屏幕阅读器如何获知当前步骤？
 
-The indicator exposes progressbar values and text.
+指示器通过 `progressbar` 发布进度值和步骤文本。
 
-### Why does focus move after navigation?
+### 导航后为什么会移动焦点？
 
-App moves focus to the newly displayed card title.
+`App` 会将焦点移到新显示的卡片标题。
 
-### Which command prepares build output?
+### 哪个命令可以生成构建产物？
 
-Run npm run build, then use npm run preview.
+运行 `npm run build`，然后用 `npm run preview` 预览。
 
-### Is a backend part of this repository?
+### 仓库包含后端吗？
 
-No. The page is a front-end prototype.
+页面是前端原型。
 
-### Can I change the appearance?
+### 可以修改页面外观吗？
 
-Yes. Component styles are in App.css and global styles in index.css.
+组件样式位于 `App.css`，全局样式位于 `index.css`。
 
-### Does the project have an automated test script?
+### 项目有自动化测试脚本吗？
 
-package.json defines lint and build scripts, not a test script.
+`package.json` 定义了静态检查和构建脚本，当前没有测试脚本。
 
-## Contribution review checklist
+## 代码贡献检查清单
 
-- Keep file validation and visible help text consistent.
-- Keep extension and size rules understandable.
-- Preserve the optional completion flow unless product requirements change.
-- Preserve file state when navigating between preview steps.
-- Keep focus behavior when the displayed screen changes.
-- Keep the progress indicator value and total step count in sync.
-- Ensure alerts remain associated with the upload control.
-- Test keyboard use after changing interactive controls.
-- Test narrow and wide browser widths.
-- Run npm run lint.
-- Run npm run build.
-- Confirm assets load in the production preview.
-- Describe any change in how local files are stored.
-- Update this guide when the user-visible flow changes.
+- 保持文件校验与界面说明一致。
+- 确保后缀和大小规则易于理解。
+- 除非产品需求发生变化，否则保留简历选填的完成流程。
+- 在预览步骤之间切换时保留文件状态。
+- 保留切换界面时的焦点管理行为。
+- 保持进度指示值与总步骤数同步。
+- 确保警示信息仍与上传控件相关联。
+- 修改交互控件后测试键盘操作。
+- 测试宽屏和窄屏浏览器窗口。
+- 运行 `npm run lint`。
+- 运行 `npm run build`。
+- 确认生产预览可以加载各项资源。
+- 说明本地文件保存方式的任何变更。
+- 用户可见流程发生变化后，更新本指南。
 
+## 发布验证
 
-## Release verification
+### 生成构建前
 
-### Before creating a build
+- 确认项目根目录包含 `package.json` 和 `package-lock.json`。
+- 确认使用受支持的 Node.js 版本可以完成 `npm ci`。
+- 运行 `npm run lint`，检查报告的源代码问题。
+- 运行 `npm run build`，确认 TypeScript 编译成功。
+- 确认 `dist` 目录包含构建后的页面和静态资源。
+- 运行 `npm run preview`，访问本地预览地址。
+- 确认预览能够加载装饰插图。
+- 确认点击可见的上传按钮会打开文件选择器。
+- 确认选择有效文件后显示文件名和大小。
+- 确认文件后缀无效时显示预期的错误提示。
+- 确认超限文件未通过校验。
+- 确认选择或未选择文件时均可点击 **Finish**。
+- 确认 **Start again** 会清除所选文件。
+- 检查步骤切换及首尾步骤上相关控件的禁用状态。
+- 确认导航后可以看到键盘焦点。
+- 确认进度值反映当前步骤。
+- 查看浏览器控制台是否有资源加载失败或运行时错误。
 
-- Confirm the project root contains package.json and package-lock.json.
-- Confirm npm ci completes with the supported Node version.
-- Run npm run lint and review any reported source issues.
-- Run npm run build and confirm TypeScript compilation succeeds.
-- Confirm the dist directory contains the built page and static assets.
-- Start npm run preview and use the local preview address.
-- Verify the decorative illustration loads in the preview.
-- Verify the file picker opens from the visible upload button.
-- Verify a valid selection displays name and size.
-- Verify an invalid suffix displays the expected error.
-- Verify an oversized file is rejected.
-- Verify Finish works with and without a selected file.
-- Verify Start again clears the selected file.
-- Verify step navigation and disabled boundary controls.
-- Verify keyboard focus is visible after navigation.
-- Verify the progress value reflects the current step.
-- Check the browser console for missing assets or runtime errors.
+### 归档与交付
 
-### Archive and handoff
+- 打包源代码和锁定的依赖信息。
+- 从项目归档中排除 `node_modules`。
+- 除非明确要求，否则排除本地构建缓存。
+- 保留 `package-lock.json`，便于他人运行 `npm ci`。
+- 说明支持的 Node.js 版本。
+- 说明文件不会发送到服务器。
+- 说明大小限制和后缀校验行为。
+- 如实描述项目对简历的处理范围，页面不会解析或持久保存提交的简历。
+- 仅在截图准确反映当前构建时加入截图。
+- 发布 README 前，检查截图的链接。
+- 解压归档并按安装步骤从头验证一次。
 
-- Include the source files and locked dependencies metadata.
-- Exclude node_modules from the project archive.
-- Exclude local build caches unless explicitly required.
-- Keep package-lock.json so another user can run npm ci.
-- Describe the supported Node.js versions.
-- Describe the fact that no file is sent to a server.
-- Describe file size and suffix behavior.
-- Do not claim that the app parses or stores submitted resumes.
-- Include a screenshot only when it accurately reflects the current build.
-- Check links to screenshots before publishing the README.
-- Reopen the extracted archive and follow the install steps once.
+## 参与贡献
 
+分别在手机和桌面宽度下测试文件选择器和步骤导航。提交拉取请求前，运行 `npm run lint` 和 `npm run build`。
 
-## Contributing
+## 许可证
 
-Check the picker and step navigation at phone and desktop widths. Run
-`npm run lint` and `npm run build` before submitting a pull request.
-
-## License
-
-No repository-wide code license is declared.
+仓库尚未声明适用于整个仓库的代码许可证。
